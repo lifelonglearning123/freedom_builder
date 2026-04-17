@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.wefi.co)",
+      "Bash(xxd hero-app.png)",
+      "Bash(curl -s -L -o \"hero-app-try2.png\" -H \"Referer: https://www.wefi.co/\" -H \"User-Agent: Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36\" \"https://cdn.prod.website-files.com/679cb9d9d7565e087f99bb08/683981de7a6b85a46426b832_image_2025-05-30_120059728.png\")"
+    ]
+  }
+}

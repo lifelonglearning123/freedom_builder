@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freedom Builder – Banking Built for a Borderless World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────────────────────────────────────
+       TOKENS  (Apple-ish SF Pro via system stack)
+    ───────────────────────────────────────────── */
+    :root {
+      --black:   #000000;
+      --ink:     #1D1D1F;       /* Apple body text */
+      --navy:    #08080F;
+      --navy-2:  #0E0E1C;
+      --white:   #FFFFFF;
+      --off-white: #F5F5F7;     /* Apple grey background */
+      --gold:    #F5A623;
+      --gold-2:  #FFBE4D;
+      --mid:     #6E6E73;       /* Apple secondary text */
+      --border-light: rgba(0,0,0,0.08);
+      --border-dark:  rgba(255,255,255,0.08);
+
+      /* Apple system font first, Inter as web fallback */
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+              "SF Pro Text", "Helvetica Neue", "Inter", Arial, sans-serif;
+
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ─── reset ─── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--white);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ─────────────────────────────────────────────
+       LAYOUT
+    ───────────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ─────────────────────────────────────────────
+       BUTTONS  (Apple pill style)
+    ───────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 14px 26px;
+      border-radius: 980px;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.18s, opacity 0.18s;
+    }
+    .btn:hover { transform: scale(1.025); }
+    .btn:active { transform: scale(0.975); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--black);
+      box-shadow: 0 2px 16px rgba(245,166,35,.30);
+    }
+    .btn-gold:hover { background: var(--gold-2); box-shadow: 0 6px 28px rgba(245,166,35,.45); }
+
+    .btn-white {
+      background: rgba(255,255,255,0.90);
+      color: var(--black);
+      backdrop-filter: blur(12px);
+    }
+    .btn-white:hover { background: rgba(255,255,255,1); }
+
+    .btn-dark {
+      background: rgba(255,255,255,0.10);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(8px);
+    }
+    .btn-dark:hover { background: rgba(255,255,255,0.16); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgba(0,0,0,0.18);
+    }
+    .btn-outline:hover { background: var(--off-white); }
+
+    .btn-sm { padding: 10px 20px; font-size: 13px; }
+
+    /* ─────────────────────────────────────────────
+       LABEL CHIP
+    ───────────────────────────────────────────── */
+    .label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    /* ─────────────────────────────────────────────
+       SCROLL REVEAL
+    ───────────────────────────────────────────── */
+    .r {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+    .r.in { opacity: 1; transform: translateY(0); }
+    .r-d1 { transition-delay: 0.08s; }
+    .r-d2 { transition-delay: 0.16s; }
+    .r-d3 { transition-delay: 0.24s; }
+    .r-d4 { transition-delay: 0.32s; }
+    .r-d5 { transition-delay: 0.40s; }
+
+    /* ─────────────────────────────────────────────
+       NAVIGATION  (Apple-style frosted glass)
+    ───────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      height: 52px;
+      background: rgba(8,8,15,0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .nav-logo img { height: 28px; width: auto; }
+    .nav-logo-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.025em;
+    }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.72);
+      transition: color 0.18s;
+      letter-spacing: -0.01em;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta { padding: 8px 18px; font-size: 13px; }
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 4px; cursor: pointer; padding: 6px;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--white); border-radius: 2px;
+    }
+
+    /* ─────────────────────────────────────────────
+       HERO  (dark, Apple product-launch style)
+    ───────────────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 130px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* looper decoration behind content */
+    .hero-looper {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 900px;
+      height: 900px;
+      object-fit: contain;
+      opacity: 0.12;
+      pointer-events: none;
+      user-select: none;
+    }
+    /* radial vignette */
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, transparent 40%, var(--navy) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; padding: 0 40px; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(245,166,35,0.10);
+      border: 1px solid rgba(245,166,35,0.22);
+      border-radius: 980px;
+      padding: 5px 14px 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+    .eyebrow-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .hero-h1 {
+      font-size: clamp(44px, 6.5vw, 88px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      margin-bottom: 22px;
+    }
+    .hero-h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--gold), var(--gold-2) 60%, #fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 19px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.52);
+      line-height: 1.65;
+      max-width: 560px;
+      margin: 0 auto 40px;
+      letter-spacing: -0.01em;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+
+    /* QR row */
+    .hero-qr-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 14px 20px;
+      width: fit-content;
+      margin: 0 auto 72px;
+    }
+    .qr-img { width: 64px; height: 64px; border-radius: 8px; background: var(--white); padding: 3px; }
+    .qr-txt { text-align: left; }
+    .qr-txt strong { display: block; font-size: 14px; font-weight: 600; color: var(--white); letter-spacing: -0.01em; margin-bottom: 2px; }
+    .qr-txt span { font-size: 12px; color: rgba(255,255,255,0.40); }
+
+    /* hero phone image */
+    .hero-phone-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      margin-bottom: -6px;
+    }
+    .hero-phone {
+      width: 100%;
+      max-width: 480px;
+      object-fit: contain;
+      filter: drop-shadow(0 32px 80px rgba(0,0,0,0.7));
+      animation: levitate 6s ease-in-out infinite;
+    }
+    .hero-phone-glow {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 380px; height: 160px;
+      background: radial-gradient(ellipse, rgba(245,166,35,0.20) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    @keyframes levitate { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+    /* as-seen bar */
+    .as-seen {
+      background: rgba(255,255,255,0.025);
+      border-top: 1px solid rgba(255,255,255,0.055);
+      border-bottom: 1px solid rgba(255,255,255,0.055);
+      padding: 24px 0;
+    }
+    .as-seen-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .as-seen-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.22);
+      margin-right: 8px;
+    }
+    .as-seen-logos {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+    .as-seen-logos img {
+      height: 20px;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.28;
+      filter: brightness(0) invert(1);
+      transition: opacity 0.2s;
+    }
+    .as-seen-logos img:hover { opacity: 0.55; }
+
+    /* ─────────────────────────────────────────────
+       PRODUCTS  (Apple-style feature tiles)
+    ───────────────────────────────────────────── */
+    #products {
+      background: var(--off-white);
+      padding: 120px 0;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .section-head h2 {
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.06;
+    }
+    .section-head p {
+      font-size: 17px;
+      color: var(--mid);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+    .product-tile {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px 28px 32px;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+      cursor: default;
+    }
+    .product-tile:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+    .product-tile-icon {
+      width: 48px; height: 48px;
+      background: var(--navy);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      font-size: 22px;
+    }
+    .product-tile h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .product-tile p {
+      font-size: 14px;
+      color: var(--mid);
+      line-height: 1.65;
+    }
+    .tile-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+      transition: gap 0.18s;
+    }
+    .product-tile:hover .tile-link { gap: 8px; }
+    .products-cta { text-align: center; }
+
+    /* ─────────────────────────────────────────────
+       ACCOUNTS  (dark, split)
+    ───────────────────────────────────────────── */
+    #accounts {
+      background: var(--navy-2);
+      padding: 120px 0;
+      overflow: hidden;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .split-text h2 {
+      font-size: clamp(32px, 3.5vw, 52px);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      margin-bottom: 18px;
+    }
+    .split-text .lead {
+      font-size: 17px;
+      color: rgba(255,255,255,0.50);
+      line-height: 1.70;
+      margin-bottom: 40px;
+      letter-spacing: -0.01em;
+    }
+    .feat-list { margin-bottom: 44px; }
+    .feat-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .feat-item:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+    .feat-check {
+      width: 22px; height: 22px;
+      flex-shrink: 0;
+    }
+    .feat-item span {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .split-visual { position: relative; display: flex; justify-content: center; }
+    .split-visual img.phone {
+      max-width: 340px;
+      width: 100%;
+      object-fit: contain;
+      border-radius: 28px;
+      filter: drop-shadow(0 32px 64px rgba(0,0,0,.60));
+      position: relative; z-index: 1;
+    }
+    .split-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(245,166,35,0.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ─────────────────────────────────────────────
+       CARDS  (white, Apple card showcase style)
+    ───────────────────────────────────────────── */
+    #cards {
+      background: var(--white);
+      padding: 120px 0;
+    }
+    .cards-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 72px;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--off-white);
+      border-radius: 980px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .stat-chip strong { color: var(--gold); font-size: 17px; font-weight: 700; }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 52px;
+    }
+    .tier {
+      border-radius: 24px;
+      overflow: hidden;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    }
+    .tier:hover { transform: translateY(-6px); }
+    .tier-virtual { background: var(--off-white); border: 1px solid var(--border-light); }
+    .tier-virtual:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+    .tier-plastic { background: var(--ink); }
+    .tier-plastic:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+    .tier-metal {
+      background: linear-gradient(150deg, #101022 0%, #1a1a3a 50%, #0d2040 100%);
+      box-shadow: 0 12px 40px rgba(10,20,60,0.35);
+    }
+    .tier-metal:hover { box-shadow: 0 24px 64px rgba(10,20,60,0.55); }
+
+    .tier-card-image {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      padding: 24px 32px 0;
+    }
+    .tier-body { padding: 24px 28px 32px; }
+    .tier-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      background: rgba(245,166,35,0.14);
+      color: var(--gold);
+      padding: 3px 10px;
+      border-radius: 980px;
+      margin-bottom: 14px;
+    }
+    .tier h3 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+    .tier-virtual h3 { color: var(--ink); }
+    .tier-plastic h3, .tier-metal h3 { color: var(--white); }
+    .tier-price {
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+    }
+    .tier-virtual .tier-price { color: var(--mid); }
+    .tier-plastic .tier-price, .tier-metal .tier-price { color: rgba(255,255,255,0.45); }
+    .tier-feats { display: flex; flex-direction: column; gap: 9px; margin-bottom: 28px; }
+    .tier-feat {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+    }
+    .tier-virtual .tier-feat { color: var(--mid); }
+    .tier-plastic .tier-feat, .tier-metal .tier-feat { color: rgba(255,255,255,0.60); }
+    .tier-feat::before {
+      content: '✓';
+      width: 18px; height: 18px;
+      background: rgba(245,166,35,0.12);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 9px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .tier-cta-wrap { }
+    .cards-cta { text-align: center; }
+
+    /* ─────────────────────────────────────────────
+       EARN  (dark with flash-bg image)
+    ───────────────────────────────────────────── */
+    #earn {
+      position: relative;
+      background: var(--navy);
+      padding: 120px 0;
+      overflow: hidden;
+    }
+    .earn-bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%; height: 100%;
+      opacity: 0.18;
+      pointer-events: none;
+      mix-blend-mode: luminosity;
+    }
+    .earn-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(8,8,15,0.85) 0%, rgba(8,8,15,0.60) 50%, rgba(8,8,15,0.85) 100%);
+      pointer-events: none;
+    }
+    .earn-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+
+    /* floating APR card */
+    .earn-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 40px;
+      backdrop-filter: blur(16px);
+    }
+    .earn-apr-big {
+      font-size: 80px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .earn-apr-sub { font-size: 14px; color: rgba(255,255,255,0.40); margin-bottom: 32px; letter-spacing: -0.01em; }
+
+    .earn-bar-row { margin-bottom: 22px; }
+    .earn-bar-labels {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: rgba(255,255,255,0.40);
+      margin-bottom: 7px; letter-spacing: -0.01em;
+    }
+    .earn-bar-track {
+      height: 6px; background: rgba(255,255,255,0.08); border-radius: 980px; overflow: hidden;
+    }
+    .earn-bar-fill {
+      height: 100%;
+      border-radius: 980px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    }
+    .earn-live {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 12px; color: rgba(255,255,255,0.32); letter-spacing: -0.01em;
+    }
+    .live-dot { width: 6px; height: 6px; background: #4CAF50; border-radius: 50%; animation: blink 2s infinite; }
+
+    /* coins decoration */
+    .earn-coins {
+      position: absolute;
+      right: 40px; top: 40px;
+      width: 56px; opacity: 0.70;
+    }
+
+    .earn-text h2 {
+      font-size: clamp(30px, 3.5vw, 50px);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      margin-bottom: 18px;
+    }
+    .earn-text .lead {
+      font-size: 17px;
+      color: rgba(255,255,255,0.50);
+      line-height: 1.70;
+      margin-bottom: 40px;
+      letter-spacing: -0.01em;
+    }
+    .earn-feats { display: flex; flex-direction: column; gap: 20px; margin-bottom: 44px; }
+    .earn-feat { display: flex; align-items: flex-start; gap: 14px; }
+    .ef-icon {
+      width: 42px; height: 42px;
+      background: rgba(245,166,35,0.10);
+      border: 1px solid rgba(245,166,35,0.18);
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .ef-text h4 {
+      font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 3px; letter-spacing: -0.015em;
+    }
+    .ef-text p { font-size: 13px; color: rgba(255,255,255,0.42); line-height: 1.55; }
+
+    /* ─────────────────────────────────────────────
+       ENERGY  (off-white, clean)
+    ───────────────────────────────────────────── */
+    #energy {
+      background: var(--off-white);
+      padding: 120px 0;
+    }
+    .energy-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-bottom: 64px;
+    }
+    .energy-head h2 {
+      font-size: clamp(30px, 3.5vw, 50px);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      margin-bottom: 16px;
+    }
+    .energy-head p { font-size: 17px; color: var(--mid); line-height: 1.70; letter-spacing: -0.01em; }
+    .energy-cta-side { display: flex; align-items: flex-end; justify-content: flex-end; padding-bottom: 4px; }
+
+    .energy-tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .energy-tile {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px 22px;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    }
+    .energy-tile:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.07); }
+    .energy-tile .ico { font-size: 28px; margin-bottom: 14px; }
+    .energy-tile h3 { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .energy-tile p { font-size: 13px; color: var(--mid); line-height: 1.60; }
+
+    /* ─────────────────────────────────────────────
+       STATS MARQUEE  (dark)
+    ───────────────────────────────────────────── */
+    #stats {
+      background: var(--navy-2);
+      padding: 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .stat-cell {
+      text-align: center;
+      padding: 64px 32px;
+      position: relative;
+    }
+    .stat-cell:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 50%; transform: translateY(-50%);
+      width: 1px; height: 48px;
+      background: rgba(255,255,255,0.07);
+    }
+    .stat-num {
+      font-size: clamp(48px, 5.5vw, 76px);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .stat-lbl {
+      font-size: 14px;
+      color: rgba(255,255,255,0.38);
+      letter-spacing: -0.01em;
+    }
+
+    /* ─────────────────────────────────────────────
+       TEAM  (white)
+    ───────────────────────────────────────────── */
+    #team {
+      background: var(--white);
+      padding: 120px 0;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 64px;
+    }
+    .team-card {
+      background: var(--off-white);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    }
+    .team-card:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.07); }
+    .team-av {
+      width: 68px; height: 68px;
+      background: linear-gradient(135deg, var(--navy), #25254a);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: grid; place-items: center;
+      font-size: 22px; font-weight: 700;
+      color: var(--gold); letter-spacing: -0.02em;
+    }
+    .team-card h4 { font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 4px; }
+    .team-card .role { font-size: 12px; color: var(--mid); margin-bottom: 12px; line-height: 1.4; }
+    .team-tag {
+      display: inline-block;
+      background: rgba(245,166,35,0.09);
+      color: var(--gold);
+      font-size: 10px; font-weight: 600;
+      padding: 3px 10px; border-radius: 980px;
+    }
+
+    /* ─────────────────────────────────────────────
+       WHY  (off-white)
+    ───────────────────────────────────────────── */
+    #why {
+      background: var(--off-white);
+      padding: 120px 0;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 64px;
+    }
+    .why-tile {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px 36px;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    }
+    .why-tile:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.07); }
+    .why-tile .ico { font-size: 32px; margin-bottom: 18px; }
+    .why-tile h3 { font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -0.025em; margin-bottom: 12px; }
+    .why-tile p { font-size: 15px; color: var(--mid); line-height: 1.70; letter-spacing: -0.01em; }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────── */
+    #footer {
+      background: var(--navy);
+      padding: 72px 0 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-brand .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .footer-brand .logo-wrap img { height: 26px; }
+    .footer-brand .logo-name {
+      font-size: 18px; font-weight: 700;
+      color: var(--white); letter-spacing: -0.025em;
+    }
+    .footer-brand .logo-name span { color: var(--gold); }
+    .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.32); line-height: 1.75; max-width: 260px; margin-bottom: 20px; letter-spacing: -0.01em; }
+    .footer-email { font-size: 13px; color: var(--gold); font-weight: 500; }
+    .footer-col h5 { font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 18px; }
+    .footer-col li { margin-bottom: 11px; }
+    .footer-col a { font-size: 13px; color: rgba(255,255,255,0.45); transition: color 0.18s; letter-spacing: -0.01em; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.20); letter-spacing: -0.01em; }
+    .footer-disclaimer { font-size: 11px; color: rgba(255,255,255,0.14); line-height: 1.65; max-width: 600px; letter-spacing: -0.01em; }
+
+    /* ─────────────────────────────────────────────
+       MOBILE MENU
+    ───────────────────────────────────────────── */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: 52px; left: 0; right: 0;
+      background: rgba(8,8,15,0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 20px 40px 28px;
+      z-index: 998;
+      flex-direction: column;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a {
+      display: block;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.65);
+      transition: color 0.18s;
+    }
+    #mobile-menu a:hover { color: var(--white); }
+    #mobile-menu .btn-gold { margin-top: 18px; width: 100%; justify-content: center; }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .energy-tiles { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero-sub { font-size: 16px; }
+      .split, .earn-inner, .energy-top { grid-template-columns: 1fr; gap: 48px; }
+      .split-visual img.phone { max-width: 260px; margin: 0 auto; }
+      .earn-card { max-width: 400px; }
+      .tier-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr; }
+      .stat-cell::after { display: none; }
+      .stat-cell { border-bottom: 1px solid rgba(255,255,255,0.05); padding: 40px 24px; }
+      .stat-cell:last-child { border-bottom: none; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 16px; }
+      .energy-cta-side { justify-content: flex-start; padding-top: 0; padding-bottom: 0; }
+      .hero-looper { width: 600px; height: 600px; }
+      .as-seen-inner { flex-direction: column; gap: 20px; }
+    }
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .energy-tiles { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .cards-stats { flex-direction: column; gap: 10px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <nav id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <span class="nav-logo-text">Freedom<span>Builder</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="#cards">Card</a>
+          <a href="#earn">Earn</a>
+          <a href="#energy">Energy</a>
+          <a href="#accounts">Accounts</a>
+          <a href="#">Blog</a>
+          <a href="#">About</a>
+        </div>
+        <a href="#" class="btn btn-gold nav-cta">Launch the App</a>
+        <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div id="mobile-menu">
+    <a href="#cards">Card</a>
+    <a href="#earn">Earn</a>
+    <a href="#energy">Energy</a>
+    <a href="#accounts">Accounts</a>
+    <a href="#">Blog</a>
+    <a href="#">About</a>
+    <a href="#" class="btn btn-gold">Launch the App</a>
+  </div>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section id="hero">
+    <img src="images/looper-group.png" alt="" class="hero-looper" aria-hidden="true" />
+    <div class="hero-content">
+      <div class="hero-eyebrow r">
+        <span class="eyebrow-dot"></span>
+        Now live — 50,000+ members building wealth
+      </div>
+      <h1 class="hero-h1 r r-d1">
+        Banking Built for a<br/><em>Borderless World</em>
+      </h1>
+      <p class="hero-sub r r-d2">
+        One platform. Every asset. Zero compromise.<br/>
+        Your crypto and capital — unified and in your control.
+      </p>
+      <div class="hero-actions r r-d3">
+        <a href="#" class="btn btn-gold">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Launch the App
+        </a>
+        <a href="#" class="btn btn-dark">Open in Browser</a>
+      </div>
+      <div class="hero-qr-row r r-d4">
+        <img src="images/qr-code-white.png" alt="QR Code" class="qr-img" />
+        <div class="qr-txt">
+          <strong>Download the App</strong>
+          <span>iOS &amp; Android</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- phone image at bottom of hero -->
+    <div class="hero-phone-wrap r r-d2">
+      <img src="images/account-phone.png" alt="Freedom Builder App" class="hero-phone" />
+      <div class="hero-phone-glow"></div>
+    </div>
+
+    <!-- as seen on inside hero, below phone -->
+    <div class="as-seen" style="width:100%; position:relative; z-index:2;">
+      <div class="container">
+        <div class="as-seen-inner">
+          <span class="as-seen-tag">As featured in</span>
+          <div class="as-seen-logos">
+            <img src="images/logo-entrepreneur.png" alt="Entrepreneur" />
+            <img src="images/logo-forbes.png" alt="Forbes" />
+            <img src="images/logo-cointelegraph.png" alt="CoinTelegraph" />
+            <img src="images/logo-nasdaq.png" alt="NASDAQ" />
+            <img src="images/logo-bitpanda.png" alt="Bitpanda" />
+            <img src="images/logo-wise.png" alt="Wise" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PRODUCTS ═══════════════ -->
+  <section id="products">
+    <div class="container">
+      <div class="section-head">
+        <div class="label r">The Suite</div>
+        <h2 class="r r-d1">Everything You Need.<br/>Nothing You Don't.</h2>
+        <p class="r r-d2">Four products. One vision. The complete infrastructure for financial independence.</p>
+      </div>
+      <div class="product-grid">
+        <div class="product-tile r r-d1">
+          <div class="product-tile-icon">🏦</div>
+          <h3>Accounts</h3>
+          <p>One account for every asset — fiat, crypto, and everything between. Always accessible, always yours.</p>
+          <div class="tile-link">Explore Accounts <span>→</span></div>
+        </div>
+        <div class="product-tile r r-d2">
+          <div class="product-tile-icon">💳</div>
+          <h3>Cards</h3>
+          <p>Spend your crypto at 140M+ merchants worldwide. Virtual, plastic, or metal — the choice is yours.</p>
+          <div class="tile-link">Get Your Card <span>→</span></div>
+        </div>
+        <div class="product-tile r r-d3">
+          <div class="product-tile-icon">⚡</div>
+          <h3>Earn</h3>
+          <p>Up to 18% APR. No hardware. No complexity. Your money, working harder than you do.</p>
+          <div class="tile-link">Start Earning <span>→</span></div>
+        </div>
+        <div class="product-tile r r-d4">
+          <div class="product-tile-icon">🔋</div>
+          <h3>Energy</h3>
+          <p>The loyalty engine that compounds your advantages — lower fees, higher yields, exclusive access.</p>
+          <div class="tile-link">Power Up <span>→</span></div>
+        </div>
+      </div>
+      <div class="products-cta r">
+        <a href="#" class="btn btn-outline">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ACCOUNTS ═══════════════ -->
+  <section id="accounts">
+    <div class="container">
+      <div class="split">
+        <div class="split-visual r">
+          <div class="split-glow"></div>
+          <img src="images/account-phone.png" alt="Freedom Builder Account" class="phone" />
+        </div>
+        <div class="split-text r r-d2">
+          <div class="label">Accounts</div>
+          <h2>One Account.<br/>Every Asset.</h2>
+          <p class="lead">The first account designed for the way you actually hold wealth — crypto, fiat, and everything in between, unified and always on.</p>
+          <div class="feat-list">
+            <div class="feat-item">
+              <img src="images/checkmark-correct.svg" class="feat-check" alt="✓" />
+              <span>Multi-currency — fiat &amp; crypto, unified</span>
+            </div>
+            <div class="feat-item">
+              <img src="images/checkmark-correct.svg" class="feat-check" alt="✓" />
+              <span>7,000+ supported digital assets</span>
+            </div>
+            <div class="feat-item">
+              <img src="images/checkmark-correct.svg" class="feat-check" alt="✓" />
+              <span>Live portfolio analytics</span>
+            </div>
+            <div class="feat-item">
+              <img src="images/checkmark-correct.svg" class="feat-check" alt="✓" />
+              <span>24/7 multilingual support</span>
+            </div>
+            <div class="feat-item">
+              <img src="images/checkmark-correct.svg" class="feat-check" alt="✓" />
+              <span>Institutional custody via Fireblocks</span>
+            </div>
+          </div>
+          <a href="#" class="btn btn-gold">Open Your Account</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CARDS ═══════════════ -->
+  <section id="cards">
+    <div class="container">
+      <div class="section-head">
+        <div class="label r">Cards</div>
+        <h2 class="r r-d1">Your Crypto.<br/>In Your Wallet.</h2>
+        <p class="r r-d2">Spend anywhere Visa is accepted. No bank required. No compromise on freedom.</p>
+      </div>
+      <div class="cards-stats r r-d2">
+        <div class="stat-chip"><strong>140M+</strong> Merchants Worldwide</div>
+        <div class="stat-chip"><strong>1.5%</strong> flat fee</div>
+        <div class="stat-chip"><strong>Instant</strong> settlement</div>
+      </div>
+      <div class="tier-grid">
+        <div class="tier tier-virtual r r-d1">
+          <img src="images/card-dashed-black.png" alt="Virtual Card" class="tier-card-image" />
+          <div class="tier-body">
+            <div class="tier-badge">Free</div>
+            <h3>Virtual</h3>
+            <p class="tier-price">€0 / month</p>
+            <div class="tier-feats">
+              <div class="tier-feat">Instant issuance</div>
+              <div class="tier-feat">Online &amp; in-app payments</div>
+              <div class="tier-feat">Crypto spending</div>
+              <div class="tier-feat">1.5% transaction fee</div>
+            </div>
+            <a href="#" class="btn btn-outline btn-sm">Get Virtual Card</a>
+          </div>
+        </div>
+        <div class="tier tier-plastic r r-d2">
+          <img src="images/card-plastic-white.png" alt="Plastic Card" class="tier-card-image" />
+          <div class="tier-body">
+            <div class="tier-badge">Popular</div>
+            <h3>Plastic</h3>
+            <p class="tier-price">€9.99 / month</p>
+            <div class="tier-feats">
+              <div class="tier-feat">Physical Visa card</div>
+              <div class="tier-feat">ATM withdrawals</div>
+              <div class="tier-feat">Contactless payments</div>
+              <div class="tier-feat">Free virtual card included</div>
+            </div>
+            <a href="#" class="btn btn-gold btn-sm">Get Plastic Card</a>
+          </div>
+        </div>
+        <div class="tier tier-metal r r-d3">
+          <img src="images/card-metal-white.png" alt="Metal Card" class="tier-card-image" />
+          <div class="tier-body">
+            <div class="tier-badge">Premium</div>
+            <h3>Metal</h3>
+            <p class="tier-price">€29.99 / month</p>
+            <div class="tier-feats">
+              <div class="tier-feat">Premium metal Visa card</div>
+              <div class="tier-feat">Higher ATM limits</div>
+              <div class="tier-feat">Priority support</div>
+              <div class="tier-feat">Bonus Energy rewards</div>
+            </div>
+            <a href="#" class="btn btn-dark btn-sm">Get Metal Card</a>
+          </div>
+        </div>
+      </div>
+      <div class="cards-cta r">
+        <a href="#" class="btn btn-gold">Choose Your Card →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ EARN ═══════════════ -->
+  <section id="earn">
+    <img src="images/flash-bg.png" alt="" class="earn-bg" aria-hidden="true" />
+    <div class="earn-overlay"></div>
+    <div class="container">
+      <div class="earn-inner">
+        <div class="r">
+          <div class="earn-card" style="position:relative;">
+            <img src="images/coins-icon.png" alt="" class="earn-coins" />
+            <div class="earn-apr-big">18%</div>
+            <div class="earn-apr-sub">APR on Stablecoins</div>
+            <div class="earn-bar-row">
+              <div class="earn-bar-labels"><span>USDT</span><span>18% APR</span></div>
+              <div class="earn-bar-track"><div class="earn-bar-fill" style="width:90%"></div></div>
+            </div>
+            <div class="earn-bar-row">
+              <div class="earn-bar-labels"><span>USDC</span><span>14% APR</span></div>
+              <div class="earn-bar-track"><div class="earn-bar-fill" style="width:75%"></div></div>
+            </div>
+            <div class="earn-bar-row" style="margin-bottom:20px;">
+              <div class="earn-bar-labels"><span>BTC</span><span>10% APR</span></div>
+              <div class="earn-bar-track"><div class="earn-bar-fill" style="width:55%"></div></div>
+            </div>
+            <div class="earn-live">
+              <span class="live-dot"></span>
+              Live rates · Updated daily
+            </div>
+          </div>
+        </div>
+        <div class="earn-text r r-d2">
+          <div class="label">Earn</div>
+          <h2>Your Assets, Earning<br/>While You Sleep.</h2>
+          <p class="lead">Software-based mining and stablecoin yield — up to 18% APR, available to everyone, no hardware required.</p>
+          <div class="earn-feats">
+            <div class="earn-feat">
+              <div class="ef-icon">💻</div>
+              <div class="ef-text">
+                <h4>No Setup Required</h4>
+                <p>Accessible on any device. No mining rigs, no configuration.</p>
+              </div>
+            </div>
+            <div class="earn-feat">
+              <div class="ef-icon">🚀</div>
+              <div class="ef-text">
+                <h4>+10% Mining Boost</h4>
+                <p>Amplify rewards by stacking Energy points.</p>
+              </div>
+            </div>
+            <div class="earn-feat">
+              <div class="ef-icon">📈</div>
+              <div class="ef-text">
+                <h4>Daily Compounding</h4>
+                <p>Rewards accrue daily and withdraw on demand.</p>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="btn btn-gold">Start Earning →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ENERGY ═══════════════ -->
+  <section id="energy">
+    <div class="container">
+      <div class="energy-top">
+        <div class="energy-head r">
+          <div class="label">Energy</div>
+          <h2>The Advantage<br/>That Compounds.</h2>
+          <p>Freedom Builder's decentralized loyalty engine. Every action earns Energy. Every point pushes your economics further.</p>
+        </div>
+        <div class="energy-cta-side r r-d2">
+          <a href="#" class="btn btn-gold">Activate Energy →</a>
+        </div>
+      </div>
+      <div class="energy-tiles">
+        <div class="energy-tile r r-d1">
+          <div class="ico">⬇️</div>
+          <h3>Reduced Fees</h3>
+          <p>Drive your transaction costs toward zero as your Energy balance grows.</p>
+        </div>
+        <div class="energy-tile r r-d2">
+          <div class="ico">📊</div>
+          <h3>Amplified Yields</h3>
+          <p>Supercharge Earn returns by up to 10% — the more Energy, the greater the return.</p>
+        </div>
+        <div class="energy-tile r r-d3">
+          <div class="ico">🎁</div>
+          <h3>Member Exclusives</h3>
+          <p>Early access, partner offers, and promotions reserved for high-Energy members.</p>
+        </div>
+        <div class="energy-tile r r-d4">
+          <div class="ico">⭐</div>
+          <h3>Dedicated Support</h3>
+          <p>Senior account managers and priority queues for members who've earned it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ STATS ═══════════════ -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-cell r">
+          <div class="stat-num">140M+</div>
+          <div class="stat-lbl">Merchants Worldwide</div>
+        </div>
+        <div class="stat-cell r r-d2">
+          <div class="stat-num">7,000+</div>
+          <div class="stat-lbl">Digital Assets</div>
+        </div>
+        <div class="stat-cell r r-d3">
+          <div class="stat-num">18%</div>
+          <div class="stat-lbl">APR on Stablecoins</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TEAM ═══════════════ -->
+  <section id="team">
+    <div class="container">
+      <div class="section-head">
+        <div class="label r">Leadership</div>
+        <h2 class="r r-d1">Built by the Best<br/>in the Business.</h2>
+        <p class="r r-d2">Our founders and leadership have shipped at scale across the world's most ambitious crypto and fintech companies.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card r r-d1">
+          <div class="team-av">AK</div>
+          <h4>Alex Kim</h4>
+          <div class="role">Co-Founder &amp; CEO</div>
+          <span class="team-tag">Ex-Binance</span>
+        </div>
+        <div class="team-card r r-d2">
+          <div class="team-av">SR</div>
+          <h4>Sofia Reyes</h4>
+          <div class="role">Co-Founder &amp; CTO</div>
+          <span class="team-tag">Ex-Coinbase</span>
+        </div>
+        <div class="team-card r r-d3">
+          <div class="team-av">MP</div>
+          <h4>Marcus Patel</h4>
+          <div class="role">Chief Product Officer</div>
+          <span class="team-tag">Ex-Revolut</span>
+        </div>
+        <div class="team-card r r-d4">
+          <div class="team-av">JL</div>
+          <h4>Jana Lindqvist</h4>
+          <div class="role">Chief Risk Officer</div>
+          <span class="team-tag">Ex-Deutsche Bank</span>
+        </div>
+        <div class="team-card r r-d5">
+          <div class="team-av">DC</div>
+          <h4>Diego Cruz</h4>
+          <div class="role">Head of Growth</div>
+          <span class="team-tag">Ex-Wise</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ WHY ═══════════════ -->
+  <section id="why">
+    <div class="container">
+      <div class="section-head">
+        <div class="label r">The Difference</div>
+        <h2 class="r r-d1">Uncompromising.<br/>By Design.</h2>
+        <p class="r r-d2">We didn't build a better bank. We made banks irrelevant.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-tile r r-d1">
+          <div class="ico">🔒</div>
+          <h3>Institutional Security</h3>
+          <p>Fireblocks custody. MFA at every layer. Real-time fraud intelligence. Your wealth is protected to institutional standards.</p>
+        </div>
+        <div class="why-tile r r-d2">
+          <div class="ico">🌍</div>
+          <h3>Global by Default</h3>
+          <p>100+ countries. Any currency. Any device. Your financial life has no borders.</p>
+        </div>
+        <div class="why-tile r r-d3">
+          <div class="ico">💰</div>
+          <h3>Radically Fair Fees</h3>
+          <p>The industry's most transparent fee structure — then Energy reduces them further still.</p>
+        </div>
+        <div class="why-tile r r-d4">
+          <div class="ico">🎧</div>
+          <h3>Always-On Support</h3>
+          <p>Human support, 24/7, in your language — from people who actually understand crypto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-wrap">
+            <span class="logo-name">Freedom<span>Builder</span></span>
+          </div>
+          <p>The platform for those who refuse to compromise on financial freedom.</p>
+          <a href="mailto:support@freedombuilder.io" class="footer-email">support@freedombuilder.io</a>
+        </div>
+        <div class="footer-col">
+          <h5>Products</h5>
+          <ul>
+            <li><a href="#">Card</a></li>
+            <li><a href="#">Earn</a></li>
+            <li><a href="#">Energy</a></li>
+            <li><a href="#">Accounts</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Team</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="#">Help Centre</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Status</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Freedom Builder. All rights reserved.</div>
+        <div class="footer-disclaimer">Freedom Builder is not a bank, does not accept deposits on a banking balance sheet, and does not use user funds for lending, credit creation, or fractional reserve banking activities. Fiat payment services are provided by authorised payment institutions. Crypto services involve risk — please read our full risk disclosure before investing.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // mobile menu
+    function toggleMenu() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+    document.querySelectorAll('#mobile-menu a').forEach(a =>
+      a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'))
+    );
+
+    // scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.10, rootMargin: '0px 0px -32px 0px' });
+    document.querySelectorAll('.r').forEach(el => io.observe(el));
+
+    // nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 40
+        ? 'rgba(8,8,15,0.96)'
+        : 'rgba(8,8,15,0.78)';
+    }, { passive: true });
+
+    // hero instant reveal
+    setTimeout(() => {
+      document.querySelectorAll('#hero .r').forEach(el => el.classList.add('in'));
+    }, 80);
+  </script>
+</body>
+</html>
